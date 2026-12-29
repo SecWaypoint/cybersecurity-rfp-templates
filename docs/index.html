@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Cybersecurity RFP, SOW &amp; Procurement Templates | SecWaypoint</title>
-  <meta name="description" content="Stop guessing. Start shortlisting. Free MIT-licensed Markdown templates for VAPT SOWs, SOC 2 pentest scoping, SEBI CSCRF &amp; DPDP checklists, MDR RFP questions, vendor scorecards, and Mutual NDAs." />
+  <meta name="description" content="Stop guessing. Start shortlisting. Free MIT-licensed Markdown and editable Word templates for VAPT SOWs, SOC 2 pentest scoping, SEBI CSCRF &amp; DPDP checklists, MDR RFP questions, vendor scorecards, and Mutual NDAs." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="canonical" href="https://secwaypoint.github.io/cybersecurity-rfp-templates/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Free Cybersecurity RFP, SOW &amp; Procurement Templates | SecWaypoint" />
-  <meta property="og:description" content="6 vendor-neutral MIT-licensed Markdown templates for CTOs, CISOs, GRC leads, and startup founders." />
+  <meta property="og:description" content="6 vendor-neutral MIT-licensed Markdown &amp; editable Word templates for CTOs, CISOs, GRC leads, and startup founders." />
   <meta property="og:url" content="https://secwaypoint.github.io/cybersecurity-rfp-templates/" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -21,7 +22,8 @@
     "publisher": {
       "@type": "Organization",
       "name": "SecWaypoint",
-      "url": "https://secwaypoint.com"
+      "url": "https://secwaypoint.com",
+      "logo": "https://secwaypoint.github.io/cybersecurity-rfp-templates/logo.svg"
     }
   }
   </script>
@@ -30,7 +32,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="https://secwaypoint.com">
-        <span class="brand-dot" aria-hidden="true">S</span>
+        <img class="brand-logo" src="logo.svg" alt="SecWaypoint" width="28" height="28" />
         <span>SecWaypoint Open Source</span>
       </a>
       <nav class="nav" aria-label="Primary">
@@ -48,21 +50,22 @@
         <span class="eyebrow">MIT License &middot; Open Source</span>
         <h1>Stop guessing. Start shortlisting.</h1>
         <p>
-          Six free, vendor-neutral Markdown templates built for CTOs, CISOs, GRC leads, and founders scoping
+          Six free, vendor-neutral Markdown &amp; editable Word templates built for CTOs, CISOs, GRC leads, and founders scoping
           VAPT, SOC 2 pentesting, SEBI CSCRF &amp; DPDP readiness, and managed SOC/MDR procurement.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#templates">Browse 6 Templates</a>
           <a class="btn" href="https://secwaypoint.com/tools/rfp-generator">Open Interactive RFP Builder</a>
           <a class="btn" href="https://github.com/SecWaypoint/cybersecurity-rfp-templates">View on GitHub</a>
+          <a class="btn btn-ghost-accent" href="https://secwaypoint.com">Explore SecWaypoint &#8599;</a>
         </div>
       </div>
     </div>
 
     <section id="templates">
       <div class="container">
-        <h2 class="section-title">Copy-Paste Procurement Templates</h2>
-        <p class="section-sub">Preview directly below, copy raw Markdown in one click, or download <code>.md</code> files to share under NDA.</p>
+        <h2 class="section-title">Copy-Paste &amp; Editable Procurement Templates</h2>
+        <p class="section-sub">Preview cleanly below, download editable <strong>Word (<code>.doc</code>)</strong> or <code>.md</code> files, print to PDF, or customize specifically for your company on SecWaypoint.</p>
 
         <div id="template-grid" class="template-grid" aria-live="polite"></div>
 
@@ -75,12 +78,15 @@
                 <button id="mode-raw" type="button" role="tab" aria-selected="false">Raw .md</button>
               </div>
               <button id="copy-btn" class="btn btn-sm btn-primary" type="button">Copy Markdown</button>
-              <button id="download-btn" class="btn btn-sm" type="button">Download .md</button>
+              <button id="word-btn" class="btn btn-sm" type="button">Download Word</button>
+              <button id="download-btn" class="btn btn-sm" type="button">.md</button>
               <button id="print-btn" class="btn btn-sm" type="button">Print / PDF</button>
               <button id="close-btn" class="btn btn-sm" type="button">Close</button>
             </div>
           </div>
-          <div id="viewer-rendered" class="viewer-body"></div>
+          <div id="viewer-scroll" class="viewer-scroll">
+            <div id="viewer-rendered" class="viewer-body"></div>
+          </div>
           <pre id="viewer-code" class="hidden"></pre>
         </div>
       </div>
@@ -97,7 +103,7 @@
           </a>
           <a class="link-box" href="https://secwaypoint.com/tools/rfp-generator">
             <strong>RFP &amp; SOW Brief Builder</strong>
-            <span>Customize scope, compliance targets, and urgency into a downloadable Markdown/PDF brief.</span>
+            <span>Customize scope, compliance targets, and urgency into a downloadable Markdown, Word, or PDF brief.</span>
           </a>
           <a class="link-box" href="https://secwaypoint.com/tools/india-compliance-check">
             <strong>SEBI CSCRF &amp; DPDP Scorecard</strong>
@@ -169,14 +175,43 @@
   <script>
     (function () {
       const items = Array.isArray(window.SECWAYPOINT_TEMPLATES) ? window.SECWAYPOINT_TEMPLATES : [];
+      const CUSTOMIZE_LINKS = {
+        "vapt-sow-template.md": {
+          url: "https://secwaypoint.com/tools/rfp-generator?engagement=vapt",
+          label: "Customize VAPT RFP for your company"
+        },
+        "soc2-pentest-scope-sheet.md": {
+          url: "https://secwaypoint.com/tools/rfp-generator?engagement=audit-compliance",
+          label: "Customize SOC 2 brief for your company"
+        },
+        "sebi-cscrf-dpdp-checklist.md": {
+          url: "https://secwaypoint.com/tools/india-compliance-check",
+          label: "Run SEBI CSCRF & DPDP scorecard"
+        },
+        "mssp-mdr-rfp-questions.md": {
+          url: "https://secwaypoint.com/tools/rfp-generator?engagement=soc-mssp-mdr",
+          label: "Customize MDR RFP for your company"
+        },
+        "vendor-evaluation-scorecard.md": {
+          url: "https://secwaypoint.com/tools/rfp-generator?engagement=grc-consulting",
+          label: "Build weighted RFP scorecard"
+        },
+        "mutual-nda-template.md": {
+          url: "https://secwaypoint.com/post-project",
+          label: "Share brief privately under NDA"
+        }
+      };
+
       const grid = document.getElementById("template-grid");
       const viewer = document.getElementById("viewer");
       const viewerTitle = document.getElementById("viewer-title");
+      const viewerScroll = document.getElementById("viewer-scroll");
       const viewerRendered = document.getElementById("viewer-rendered");
       const viewerCode = document.getElementById("viewer-code");
       const modeFormatted = document.getElementById("mode-formatted");
       const modeRaw = document.getElementById("mode-raw");
       const copyBtn = document.getElementById("copy-btn");
+      const wordBtn = document.getElementById("word-btn");
       const downloadBtn = document.getElementById("download-btn");
       const printBtn = document.getElementById("print-btn");
       const closeBtn = document.getElementById("close-btn");
@@ -200,7 +235,7 @@
         return s;
       }
 
-      function renderMarkdown(md) {
+      function renderMarkdown(md, forWord) {
         const lines = md.replace(/\r\n/g, "\n").split("\n");
         const out = [];
         let i = 0;
@@ -217,55 +252,59 @@
           const h = line.match(/^(#{1,3})\s+(.+)$/);
           if (h) {
             const lvl = h[1].length;
-            out.push(`<h${lvl}>${renderInline(h[2])}</h${lvl}>`);
+            out.push("<h" + lvl + ">" + renderInline(h[2]) + "</h" + lvl + ">");
             i++;
             continue;
           }
           if (line.trim().startsWith(">")) {
             const bq = [];
             while (i < lines.length && lines[i].trim().startsWith(">")) {
-              bq.push(`<p>${renderInline(lines[i].trim().replace(/^>\s?/, ""))}</p>`);
+              bq.push("<p>" + renderInline(lines[i].trim().replace(/^>\s?/, "")) + "</p>");
               i++;
             }
-            out.push(`<blockquote>${bq.join("")}</blockquote>`);
+            out.push("<blockquote>" + bq.join("") + "</blockquote>");
             continue;
           }
           if (line.trim().startsWith("|") && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1].trim())) {
-            const headers = line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+            const headers = line.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
             i += 2;
             const rows = [];
             while (i < lines.length && lines[i].trim().startsWith("|")) {
-              rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+              rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }));
               i++;
             }
-            const thead = "<thead><tr>" + headers.map((c) => `<th>${renderInline(c)}</th>`).join("") + "</tr></thead>";
-            const tbody = "<tbody>" + rows.map((r) => "<tr>" + r.map((c) => `<td>${renderInline(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
-            out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+            const thead = "<thead><tr>" + headers.map(function (c) { return "<th>" + renderInline(c) + "</th>"; }).join("") + "</tr></thead>";
+            const tbody = "<tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + renderInline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+            out.push(forWord ? "<table>" + thead + tbody + "</table>" : '<div class="table-wrap"><table>' + thead + tbody + "</table></div>");
             continue;
           }
           if (/^[-*]\s+/.test(line.trim())) {
-            const items = [];
+            const listItems = [];
             while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
               const txt = lines[i].trim().replace(/^[-*]\s+/, "");
               const task = txt.match(/^\[( |x|X)\]\s+(.*)$/);
               if (task) {
-                const checked = task[1].toLowerCase() === "x" ? " checked" : "";
-                items.push(`<li class="task"><input type="checkbox" disabled${checked} /><span>${renderInline(task[2])}</span></li>`);
+                const isChecked = task[1].toLowerCase() === "x";
+                if (forWord) {
+                  listItems.push('<li style="list-style:none;margin-left:-14pt;">' + (isChecked ? "&#9745; " : "&#9744; ") + renderInline(task[2]) + "</li>");
+                } else {
+                  listItems.push('<li class="task"><input type="checkbox" disabled' + (isChecked ? " checked" : "") + " /><span>" + renderInline(task[2]) + "</span></li>");
+                }
               } else {
-                items.push(`<li>${renderInline(txt)}</li>`);
+                listItems.push("<li>" + renderInline(txt) + "</li>");
               }
               i++;
             }
-            out.push(`<ul>${items.join("")}</ul>`);
+            out.push("<ul>" + listItems.join("") + "</ul>");
             continue;
           }
           if (/^\d+\.\s+/.test(line.trim())) {
-            const items = [];
+            const listItems = [];
             while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-              items.push(`<li>${renderInline(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+              listItems.push("<li>" + renderInline(lines[i].trim().replace(/^\d+\.\s+/, "")) + "</li>");
               i++;
             }
-            out.push(`<ol>${items.join("")}</ol>`);
+            out.push("<ol>" + listItems.join("") + "</ol>");
             continue;
           }
           const para = [];
@@ -277,7 +316,7 @@
             para.push(renderInline(lines[i].trim()));
             i++;
           }
-          out.push(`<p>${para.join(" ")}</p>`);
+          out.push("<p>" + para.join(" ") + "</p>");
         }
         return out.join("\n");
       }
@@ -289,20 +328,54 @@
         modeFormatted.setAttribute("aria-selected", String(!isRaw));
         modeRaw.classList.toggle("active", isRaw);
         modeRaw.setAttribute("aria-selected", String(isRaw));
-        viewerRendered.classList.toggle("hidden", isRaw);
+        viewerScroll.classList.toggle("hidden", isRaw);
         viewerCode.classList.toggle("hidden", !isRaw);
       }
 
-      function downloadFile(item) {
-        const blob = new Blob([item.content], { type: "text/markdown;charset=utf-8" });
+      function triggerDownload(blob, filename) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = item.file;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
+      }
+
+      function downloadMarkdown(item) {
+        triggerDownload(new Blob([item.content], { type: "text/markdown;charset=utf-8" }), item.file);
+      }
+
+      function downloadWord(item) {
+        const bodyHtml = renderMarkdown(item.content, true);
+        const wordHtml =
+          '<!DOCTYPE html>' +
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="utf-8" /><title>' + escHtml(item.title) + '</title>' +
+          '<style>' +
+          '@page { margin: 0.85in; }' +
+          'body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1c222d; }' +
+          'h1 { font-size: 18pt; color: #11161f; border-bottom: 2pt solid #0b6e4f; padding-bottom: 6pt; margin: 0 0 12pt; }' +
+          'h2 { font-size: 13pt; color: #11161f; border-bottom: 0.75pt solid #d7d1c5; padding-bottom: 3pt; margin: 18pt 0 8pt; }' +
+          'h3 { font-size: 11pt; color: #1c222d; margin: 12pt 0 4pt; }' +
+          'p { margin: 0 0 7pt; }' +
+          'blockquote { margin: 8pt 0 12pt; padding: 8pt 12pt; border-left: 3pt solid #0b6e4f; background: #f0f7f4; color: #1c2c25; }' +
+          'table { width: 100%; border-collapse: collapse; margin: 8pt 0 14pt; font-size: 9.5pt; }' +
+          'th, td { border: 0.75pt solid #cfc8ba; padding: 6pt 8pt; text-align: left; vertical-align: top; }' +
+          'th { background: #f4f1ea; font-weight: bold; color: #11161f; }' +
+          'code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f3f1ec; color: #0b513b; }' +
+          'ul, ol { margin: 6pt 0 10pt; padding-left: 18pt; }' +
+          'li { margin: 3pt 0; }' +
+          'hr { border: 0; border-top: 0.75pt solid #d7d1c5; margin: 14pt 0; }' +
+          'a { color: #0b6e4f; }' +
+          '.swp-foot { margin-top: 22pt; padding-top: 8pt; border-top: 0.75pt solid #d7d1c5; font-size: 8.5pt; color: #525b6b; }' +
+          '</style></head><body>' +
+          bodyHtml +
+          '<p class="swp-foot">Downloaded from SecWaypoint Open Source Templates &middot; Customize interactively at <a href="https://secwaypoint.com/tools/rfp-generator">secwaypoint.com/tools/rfp-generator</a></p>' +
+          '</body></html>';
+        const wordName = item.file.replace(/\.md$/i, ".doc");
+        triggerDownload(new Blob(["\ufeff" + wordHtml], { type: "application/msword;charset=utf-8" }), wordName);
       }
 
       async function copyText(text, btn) {
@@ -313,23 +386,23 @@
         } catch {
           btn.textContent = "Select & Copy";
         }
-        setTimeout(() => { btn.textContent = prev; }, 1600);
+        setTimeout(function () { btn.textContent = prev; }, 1600);
       }
 
       function openViewer(item) {
         activeItem = item;
         viewerTitle.textContent = item.title + " (" + item.file + ")";
-        viewerRendered.innerHTML = renderMarkdown(item.content);
+        viewerRendered.innerHTML = renderMarkdown(item.content, false);
         viewerCode.textContent = item.content;
         applyViewMode(viewMode);
         viewer.classList.add("open");
-        viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        viewer.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      modeFormatted.addEventListener("click", () => applyViewMode("formatted"));
-      modeRaw.addEventListener("click", () => applyViewMode("raw"));
+      modeFormatted.addEventListener("click", function () { applyViewMode("formatted"); });
+      modeRaw.addEventListener("click", function () { applyViewMode("raw"); });
 
-      items.forEach((item) => {
+      items.forEach(function (item) {
         const card = document.createElement("article");
         card.className = "card";
 
@@ -350,36 +423,56 @@
         previewBtn.type = "button";
         previewBtn.className = "btn btn-sm btn-primary";
         previewBtn.textContent = "Preview";
-        previewBtn.addEventListener("click", () => openViewer(item));
+        previewBtn.addEventListener("click", function () { openViewer(item); });
+
+        const wordCardBtn = document.createElement("button");
+        wordCardBtn.type = "button";
+        wordCardBtn.className = "btn btn-sm";
+        wordCardBtn.textContent = "Word (.doc)";
+        wordCardBtn.addEventListener("click", function () { downloadWord(item); });
 
         const cardCopy = document.createElement("button");
         cardCopy.type = "button";
         cardCopy.className = "btn btn-sm";
         cardCopy.textContent = "Copy .md";
-        cardCopy.addEventListener("click", () => copyText(item.content, cardCopy));
+        cardCopy.addEventListener("click", function () { copyText(item.content, cardCopy); });
 
         const cardDl = document.createElement("button");
         cardDl.type = "button";
         cardDl.className = "btn btn-sm";
-        cardDl.textContent = "Download";
-        cardDl.addEventListener("click", () => downloadFile(item));
+        cardDl.textContent = ".md";
+        cardDl.addEventListener("click", function () { downloadMarkdown(item); });
 
-        actions.append(previewBtn, cardCopy, cardDl);
+        actions.append(previewBtn, wordCardBtn, cardCopy, cardDl);
         card.append(tag, h3, p, actions);
+
+        const custom = CUSTOMIZE_LINKS[item.file] || {
+          url: "https://secwaypoint.com/tools/rfp-generator",
+          label: "Customize for your company"
+        };
+        const cta = document.createElement("a");
+        cta.className = "card-customize";
+        cta.href = custom.url;
+        cta.innerHTML = "<span>" + escHtml(custom.label) + "</span><span aria-hidden=\"true\">&rarr;</span>";
+        card.append(cta);
+
         grid.appendChild(card);
       });
 
-      copyBtn.addEventListener("click", () => {
+      copyBtn.addEventListener("click", function () {
         if (activeItem) copyText(activeItem.content, copyBtn);
       });
-      downloadBtn.addEventListener("click", () => {
-        if (activeItem) downloadFile(activeItem);
+      wordBtn.addEventListener("click", function () {
+        if (activeItem) downloadWord(activeItem);
       });
-      printBtn.addEventListener("click", () => {
+      downloadBtn.addEventListener("click", function () {
+        if (activeItem) downloadMarkdown(activeItem);
+      });
+      printBtn.addEventListener("click", function () {
         applyViewMode("formatted");
         window.print();
       });
-      closeBtn.addEventListener("click", () => {
+      closeBtn.addEventListener("click", function () {
         viewer.classList.remove("open");
       });
     })();
