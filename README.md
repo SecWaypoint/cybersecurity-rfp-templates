@@ -16,6 +16,7 @@ Free, vendor-neutral, MIT-licensed Markdown templates for CTOs, CISOs, GRC leads
 | **[SOC 2 Pentest Scope Sheet](templates/soc2-pentest-scope-sheet.md)** | SaaS startups preparing for SOC 2 Type I/II (works alongside Vanta, Sprinto, Scrut, Drata) | Markdown |
 | **[SEBI CSCRF & DPDP Readiness Checklist](templates/sebi-cscrf-dpdp-checklist.md)** | Indian regulated entities & enterprises preparing for CSCRF audits and DPDP Act May 2027 | Markdown |
 | **[MSSP / MDR RFP Questionnaire](templates/mssp-mdr-rfp-questions.md)** | 25 technical, SLA, escalation, and exit-clause questions before hiring a 24x7 SOC | Markdown |
+| **[Incident Response (DFIR) Retainer RFP & SLA](templates/incident-response-retainer-rfp.md)** | 24x7 response SLAs, cyber-insurance panel status, ransomware/BEC readiness, and tabletop deliverables | Markdown / Word |
 | **[Vendor Evaluation Scorecard](templates/vendor-evaluation-scorecard.md)** | Side-by-side 100-point rubric to compare 3–5 cybersecurity quotes fairly | Markdown |
 | **[Mutual NDA (Starting Point)](templates/mutual-nda-template.md)** | Lightweight starting-point NDA template before sharing architecture or scope docs *(not legal advice)* | Markdown |
 
