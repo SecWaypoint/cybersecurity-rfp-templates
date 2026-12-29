@@ -11,7 +11,7 @@
   <meta property="og:description" content="6 vendor-neutral MIT-licensed Markdown templates for CTOs, CISOs, GRC leads, and startup founders." />
   <meta property="og:url" content="https://secwaypoint.github.io/cybersecurity-rfp-templates/" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,6 +76,7 @@
               </div>
               <button id="copy-btn" class="btn btn-sm btn-primary" type="button">Copy Markdown</button>
               <button id="download-btn" class="btn btn-sm" type="button">Download .md</button>
+              <button id="print-btn" class="btn btn-sm" type="button">Print / PDF</button>
               <button id="close-btn" class="btn btn-sm" type="button">Close</button>
             </div>
           </div>
@@ -177,6 +178,7 @@
       const modeRaw = document.getElementById("mode-raw");
       const copyBtn = document.getElementById("copy-btn");
       const downloadBtn = document.getElementById("download-btn");
+      const printBtn = document.getElementById("print-btn");
       const closeBtn = document.getElementById("close-btn");
       let activeItem = null;
       let viewMode = "formatted";
@@ -372,6 +374,10 @@
       });
       downloadBtn.addEventListener("click", () => {
         if (activeItem) downloadFile(activeItem);
+      });
+      printBtn.addEventListener("click", () => {
+        applyViewMode("formatted");
+        window.print();
       });
       closeBtn.addEventListener("click", () => {
         viewer.classList.remove("open");
