@@ -55,6 +55,8 @@ Pick the template that matches your engagement, fill in the `[bracketed]` fields
 
 ---
 
-## License
+## License & Trademark Notice
 
-Released under the [MIT License](LICENSE). Maintained by **[SecWaypoint](https://secwaypoint.com)** (`contact@secwaypoint.com`). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+The templates and code in this repository are released under the [MIT License](LICENSE). Maintained by **[SecWaypoint](https://secwaypoint.com)** (`contact@secwaypoint.com`). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+> **Trademark & Brand Notice:** The MIT License applies **only** to the templates and source code in this repository. The **SecWaypoint** name, logo, emblem, and brand assets remain the proprietary property of SecWaypoint and are **not** licensed under MIT or granted for reuse, modification, or endorsement without prior written permission.
