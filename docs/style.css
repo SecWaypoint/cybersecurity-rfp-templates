@@ -250,6 +250,81 @@ section { padding: 40px 0; }
   white-space: pre-wrap;
   word-break: break-word;
 }
+.viewer-body {
+  padding: 24px 26px;
+  max-height: 620px;
+  overflow-y: auto;
+  font-size: 14.5px;
+  line-height: 1.65;
+  background: var(--surface);
+}
+.viewer-body h1 { font-size: 23px; margin: 0 0 12px; letter-spacing: -0.02em; }
+.viewer-body h2 { font-size: 17px; margin: 22px 0 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.viewer-body h3 { font-size: 14.5px; margin: 16px 0 6px; color: var(--ink); }
+.viewer-body p { margin: 0 0 10px; color: var(--ink); }
+.viewer-body blockquote {
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.viewer-body blockquote p { margin: 2px 0; }
+.viewer-body ul, .viewer-body ol { margin: 6px 0 12px; padding-left: 22px; }
+.viewer-body li { margin: 4px 0; }
+.viewer-body li.task { list-style: none; margin-left: -18px; display: flex; gap: 8px; align-items: flex-start; }
+.viewer-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.viewer-body hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
+.table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+.viewer-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.viewer-body th, .viewer-body td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.viewer-body th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.seg-toggle button.active {
+  background: var(--accent);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .seg-toggle button.active { color: #07120d; }
+}
+.hidden { display: none !important; }
 
 /* Tools & Guides band */
 .band {
